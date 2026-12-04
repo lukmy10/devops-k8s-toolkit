@@ -1,0 +1,33 @@
+name: Lint Scripts & Manifests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check executable permissions on .sh files
+        run: |
+          non_exec=$(find . -name "*.sh" ! -perm -111)
+          if [ -n "$non_exec" ]; then
+            echo "Missing +x permission on: $non_exec"
+            exit 1
+          fi
+
+      - name: Run ShellCheck on all Bash scripts
+        uses: ludeeus/action-shellcheck@master
+        with:
+          severity: warning
+
+      - name: Validate YAML & XML syntax
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq yamllint libxml2-utils
+          yamllint -d "{extends: relaxed, rules: {line-length: disable}}" rook-ceph-storage-kit/manifests/ .github/workflows/
+          xmllint --noout jenkins-ci-kit/templates/*.xml
