@@ -163,7 +163,7 @@ log_info "5. Installing Kubernetes packages (${K8S_VERSION}) from pkgs.k8s.io...
 DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install -y -qq \
   apt-transport-https ca-certificates curl gpg conntrack
 
-mkdir -p -m 755 /etc/apt/keyrings
+mkdir -p /etc/apt/keyrings && chmod 755 /etc/apt/keyrings
 curl -fsSL "https://pkgs.k8s.io/core:/stable:/${K8S_VERSION}/deb/Release.key" \
   | gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 

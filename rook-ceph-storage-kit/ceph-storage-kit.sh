@@ -113,7 +113,6 @@ install_rook_cluster() {
   command -v kubectl >/dev/null 2>&1 || { log_error "kubectl is required."; exit 1; }
   command -v git >/dev/null 2>&1 || { log_error "git is required."; exit 1; }
 
-  local work_dir
   WORK_DIR="$(mktemp -d /tmp/rook-deploy.XXXXXX)"
   trap 'rm -rf "${WORK_DIR:-}"' EXIT
 

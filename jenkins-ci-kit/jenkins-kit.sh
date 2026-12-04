@@ -216,7 +216,7 @@ seed_and_run_job() {
     exit 1
   fi
 
-  local jenkins_port jenkins_url user password crumb api_token cookie_jar http_status result
+  local jenkins_port jenkins_url user password crumb api_token http_status result
   jenkins_port="$(get_jenkins_port)"
   jenkins_url="http://localhost:${jenkins_port}"
   user="admin"
