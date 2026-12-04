@@ -20,7 +20,7 @@ A modular, idempotent, and **non-interactive** CLI toolkit for provisioning, har
 
 ### Step 0: Clone & Set Permissions
 ```bash
-git clone https://github.com<your-username>/devops-k8s-toolkit.git
+git clone https://github.com/lukmy10/devops-k8s-toolkit.git
 cd devops-k8s-toolkit
 find . -type f -name "*.sh" -exec chmod +x {} +
 ```
