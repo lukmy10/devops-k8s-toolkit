@@ -1,7 +1,6 @@
 # 🛠️ DevOps Kubernetes Toolkit (`devops-k8s-toolkit`)
 
-[![Lint Scripts & Manifests](https://github.com)](https://github.com)
-[![License: Apache-2.0](https://shields.io)](https://opensource.org)
+[![Lint Scripts & Manifests](https://github.com/lukmy10/devops-k8s-toolkit/actions/workflows/lint.yml/badge.svg)](https://github.com/lukmy10/devops-k8s-toolkit/actions/workflows/lint.yml)
 
 A modular, idempotent, and **non-interactive** CLI toolkit for provisioning, hardening, and extending Kubernetes clusters on Ubuntu/Debian systems.
 
