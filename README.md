@@ -44,11 +44,16 @@ sudo ./k8s-node-hardener/node-hardener.sh --cluster-cidr 10.0.0.0/16 --disable-p
 ```
 
 ### Step 3: Deploy Distributed Storage (`rook-ceph-storage-kit`)
-```bash
-sudo ./rook-ceph-storage-kit/ceph-storage-kit.sh --action prep-node
-./rook-ceph-storage-kit/ceph-storage-kit.sh --action install --mode rwx
-./rook-ceph-storage-kit/ceph-storage-kit.sh --action status
-```
+* **Prepare all nodes (Control Plane & Workers — loads `rbd` kernel module on every node scheduling pods):**
+  ```bash
+  sudo ./rook-ceph-storage-kit/ceph-storage-kit.sh --action prep-node
+  ```
+* **Install Rook-Ceph & configure storage (run once from Control Plane / admin host):**
+  ```bash
+  ./rook-ceph-storage-kit/ceph-storage-kit.sh --action install --mode rwx
+  ./rook-ceph-storage-kit/ceph-storage-kit.sh --action status
+  ```
+
 
 ### Step 4: Deploy Jenkins CI & Seed Pipelines (`jenkins-ci-kit`)
 ```bash
