@@ -78,3 +78,16 @@ sudo ./argocd-gitops-kit/argocd-kit.sh --action install-cli
 * **Design Principles:** Non-Interactive by design (CLI flags, zero `read` prompts), idempotent execution, self-contained scripts, and granular control (`--help`).
 * **Prerequisites:** Ubuntu 22.04/24.04 LTS or Debian 12; `sudo`/root privileges; basic CLI tools (`curl`, `gpg`, `jq`, `git`, `kubectl`, `helm`).
 
+---
+
+## 🔗 Related Projects (Full-Stack IaC Edition)
+
+Looking for **one-click cloud provisioning** (AWS & DigitalOcean) that orchestrates this entire stack automatically using **Terraform** and **Ansible**?
+
+* 👉 **[nextgen-v2-devops-platform-argocd-gitops-cephfs](https://github.com/lukmy10/nextgen-v2-devops-platform-argocd-gitops-cephfs)** — End-to-end multi-cloud platform featuring 2-cycle dynamic Terraform firewalling (AWS Security Groups), Ansible orchestration, Rook-Ceph (`RWX`/`RWO`), Jenkins CI, and Argo CD GitOps.
+
+---
+
+## 📄 License
+
+This project is open-source and available under the terms of the [Apache License 2.0](LICENSE).
